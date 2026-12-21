@@ -44,6 +44,10 @@ def save_version(
 ) -> Script:
     """Create a new version; unchanged sections keep their AI/manual origin."""
     previous_origin = {section.content: section.origin for section in script.sections}
+    previous_references = {
+        (section.kind, section.title, section.content): section.source_reference
+        for section in script.sections
+    }
 
     for _ in range(2):
         try:
@@ -71,6 +75,9 @@ def save_version(
                         content=item.content,
                         position=position,
                         origin=previous_origin.get(item.content, "manual"),
+                        source_reference=previous_references.get(
+                            (item.kind, item.title, item.content)
+                        ),
                     )
                 )
             db.commit()

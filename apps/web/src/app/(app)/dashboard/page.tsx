@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import { NextLiveCard } from "@/components/live-prep";
 import { PageHeader } from "@/components/common/page-header";
 import {
   Card,
@@ -84,6 +85,8 @@ export default function DashboardPage() {
         title="工作台"
         description="查看近期任务与业务入口。"
       />
+
+      <NextLiveCard />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (

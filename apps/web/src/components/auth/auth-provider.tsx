@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { setAccessTokenProvider } from "@/lib/api";
 
 export const AUTH_COOKIE = "ailc_token";
@@ -22,9 +20,10 @@ export function clearAuthToken() {
   document.cookie = `${AUTH_COOKIE}=; path=/; max-age=0`;
 }
 
+if (typeof window !== "undefined") {
+  setAccessTokenProvider(async () => getAuthToken());
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    setAccessTokenProvider(async () => getAuthToken());
-  }, []);
   return children;
 }
