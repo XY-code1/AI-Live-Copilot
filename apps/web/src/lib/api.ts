@@ -322,6 +322,7 @@ type RawSection = {
   content: string;
   position: number;
   origin: string;
+  source_reference?: string | null;
 };
 
 type RawScript = {
@@ -349,6 +350,7 @@ function mapSection(raw: RawSection): ScriptSection {
     title: raw.title,
     content: raw.content,
     position: raw.position,
+    sourceReference: raw.source_reference ?? null,
     origin: raw.origin,
   };
 }
@@ -422,6 +424,7 @@ type RawIssue = {
   message: string;
   quote?: string | null;
   suggestion?: string | null;
+  source_reference?: string | null;
   origin: string;
 };
 
@@ -444,6 +447,7 @@ function mapIssue(raw: RawIssue): VerificationIssue {
     message: raw.message,
     quote: raw.quote ?? null,
     suggestion: raw.suggestion ?? null,
+    sourceReference: raw.source_reference ?? null,
     origin: raw.origin,
   };
 }
@@ -468,6 +472,32 @@ export const verificationApi = {
     (await request<RawVerification[]>(`/scripts/${scriptId}/verifications`)).map(
       mapVerification,
     ),
+};
+
+export interface LiveSession {
+  id: string;
+  title: string;
+  starts_at: string;
+  product_id: string | null;
+  script_id: string | null;
+  confirmed_script_id: string | null;
+}
+
+function json(method: string, body: unknown): RequestInit {
+  return { method, body: JSON.stringify(body) };
+}
+
+export const liveApi = {
+  next: () => request<LiveSession | null>("/live-sessions/next"),
+  get: (id: string) => request<LiveSession>(`/live-sessions/${id}`),
+  create: (title: string, starts_at: string) =>
+    request<LiveSession>("/live-sessions", json("POST", { title, starts_at })),
+  bind: (id: string, product_id: string | null, script_id: string | null) =>
+    request<LiveSession>(`/live-sessions/${id}/binding`, json("PUT", { product_id, script_id })),
+  confirm: (id: string, script_id: string) =>
+    request<LiveSession>(`/live-sessions/${id}/confirm`, json("POST", { script_id })),
+  prompter: (id: string) =>
+    request<RawScript>(`/live-sessions/${id}/prompter`).then(mapScript),
 };
 
 export interface AuthUser {

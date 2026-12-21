@@ -102,6 +102,7 @@ export type ScriptSectionKind =
   | "risk";
 
 export interface ScriptSection {
+  sourceReference?: string | null;
   id: ID;
   scriptId: ID;
   kind: ScriptSectionKind;
@@ -184,6 +185,7 @@ export type IssueType =
 export type IssueSeverity = "high" | "medium" | "low";
 
 export interface VerificationIssue {
+  sourceReference?: string | null;
   id: ID;
   verificationId: ID;
   sectionId?: ID | null;

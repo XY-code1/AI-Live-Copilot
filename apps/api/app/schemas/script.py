@@ -16,6 +16,7 @@ class ScriptSectionOut(BaseModel):
     content: str
     position: int
     origin: str
+    source_reference: str | None = None
 
 
 class ScriptOut(BaseModel):

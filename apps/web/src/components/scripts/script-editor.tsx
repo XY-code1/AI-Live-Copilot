@@ -57,7 +57,7 @@ const ISSUE_TYPE_LABEL: Record<IssueType, string> = {
   source_missing: "缺少来源",
 };
 
-export function ScriptEditor({ scriptId }: { scriptId: string }) {
+export function ScriptEditor({ scriptId, prepId }: { scriptId: string; prepId?: string }) {
   const router = useRouter();
   const [versions, setVersions] = useState<Script[]>([]);
   const [current, setCurrent] = useState<Script | null>(null);
@@ -82,8 +82,9 @@ export function ScriptEditor({ scriptId }: { scriptId: string }) {
         if (!active) return;
         const sorted = [...list].sort((a, b) => b.version - a.version);
         setVersions(sorted);
-        setCurrent(sorted[0] ?? null);
-        setDraft(sorted[0]?.sections ?? []);
+        const selected = sorted.find((item) => item.id === scriptId) ?? null;
+        setCurrent(selected);
+        setDraft(selected?.sections ?? []);
         setVerification(null);
       })
       .catch((caught: unknown) => {
@@ -153,7 +154,7 @@ export function ScriptEditor({ scriptId }: { scriptId: string }) {
           content: section.content,
         })),
       });
-      router.push(`/scripts/${saved.id}`);
+      router.push(`/scripts/${saved.id}${prepId ? `?liveSession=${prepId}` : ""}`);
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : "保存失败");
     } finally {
@@ -242,10 +243,10 @@ export function ScriptEditor({ scriptId }: { scriptId: string }) {
         actions={
           <div className="flex items-center gap-2">
             <Link
-              href="/scripts"
+              href={prepId ? `/live-prep/${prepId}#binding` : "/scripts"}
               className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
             >
-              <ArrowLeft className="size-4" /> 返回
+              <ArrowLeft className="size-4" /> {prepId ? "返回开播准备" : "返回"}
             </Link>
             <Button
               variant="outline"

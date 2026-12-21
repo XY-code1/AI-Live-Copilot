@@ -7,6 +7,7 @@ from app.models.comparison import (
     EvidenceType,
 )
 from app.models.ingestion import IngestionRun, IngestionStatus
+from app.models.live_session import LiveSession
 from app.models.product import (
     ConfirmationStatus,
     Product,
@@ -45,6 +46,7 @@ __all__ = [
     "IngestionStatus",
     "IssueSeverity",
     "IssueType",
+    "LiveSession",
     "Product",
     "ProductAttribute",
     "ProductSource",

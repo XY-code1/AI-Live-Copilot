@@ -6,6 +6,11 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:13000", trace: "on-first-retry" },
   webServer: [
     {
+      command: "node e2e/fixtures/ai.mjs",
+      url: "http://127.0.0.1:18001/health",
+      reuseExistingServer: false,
+    },
+    {
       command: "uv run alembic upgrade head && uv run uvicorn app.main:app --host 127.0.0.1 --port 18000",
       cwd: "../api",
       url: "http://127.0.0.1:18000/health",
@@ -14,6 +19,8 @@ export default defineConfig({
         ...process.env,
         DATABASE_URL: "sqlite:///./e2e.db",
         AUTH_MODE: "dev",
+        DEEPSEEK_API_KEY: "playwright-fixture",
+        DEEPSEEK_BASE_URL: "http://127.0.0.1:18001",
         CORS_ORIGINS: "http://127.0.0.1:13000",
       },
     },
